@@ -1,0 +1,249 @@
+[
+  {
+    "id": "LA-01",
+    "domain": "Logical access",
+    "title": "Superuser accounts outside the approved list",
+    "risk": "High",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "account": "legacy_admin"
+      }
+    ],
+    "recommendation": "Remove SUPERUSER from unapproved accounts; keep superuser access to named, approved DBAs only."
+  },
+  {
+    "id": "LA-02",
+    "domain": "Logical access",
+    "title": "Login accounts that leave the organisation but stay active (leavers)",
+    "risk": "High",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "full_name": "Karthik R",
+        "account": "ex_emp_karthik",
+        "left_on": "2026-08-31"
+      }
+    ],
+    "recommendation": "Disable database access on the employee's last working day; link the HR exit process to access removal."
+  },
+  {
+    "id": "LA-03",
+    "domain": "Logical access",
+    "title": "Login accounts with no password",
+    "risk": "High",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "account": "report_reader"
+      }
+    ],
+    "recommendation": "Set strong passwords (or certificate / SSO authentication) for every login account."
+  },
+  {
+    "id": "LA-04",
+    "domain": "Logical access",
+    "title": "Users without a business need can change sensitive data",
+    "risk": "High",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "account": "ex_emp_karthik",
+        "sensitive_table": "finance.payroll",
+        "department": "Finance",
+        "write_rights": "INSERT,UPDATE,DELETE"
+      },
+      {
+        "account": "finance_team",
+        "sensitive_table": "finance.payroll",
+        "department": "not in HR",
+        "write_rights": "INSERT,UPDATE,DELETE"
+      },
+      {
+        "account": "intern_priya",
+        "sensitive_table": "finance.payroll",
+        "department": "Marketing",
+        "write_rights": "UPDATE"
+      }
+    ],
+    "recommendation": "Apply least privilege: only named users in the owning department get write access; review access quarterly."
+  },
+  {
+    "id": "LA-05",
+    "domain": "Logical access",
+    "title": "Shared or generic login accounts",
+    "risk": "Medium",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "account": "finance_team"
+      },
+      {
+        "account": "legacy_admin"
+      }
+    ],
+    "recommendation": "Replace shared accounts with named personal accounts so every action is traceable to one person."
+  },
+  {
+    "id": "LA-06",
+    "domain": "Logical access",
+    "title": "Login accounts not linked to any employee (orphans)",
+    "risk": "Medium",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "account": "finance_team"
+      },
+      {
+        "account": "legacy_admin"
+      },
+      {
+        "account": "report_reader"
+      }
+    ],
+    "recommendation": "Map every account to an owner in HR records, or disable it."
+  },
+  {
+    "id": "LA-07",
+    "domain": "Logical access",
+    "title": "Login accounts with no password expiry",
+    "risk": "Medium",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "account": "finance_team"
+      },
+      {
+        "account": "legacy_admin"
+      },
+      {
+        "account": "report_reader"
+      }
+    ],
+    "recommendation": "Set VALID UNTIL on accounts and enforce periodic password rotation."
+  },
+  {
+    "id": "LA-08",
+    "domain": "Logical access",
+    "title": "Non-admin accounts that can create roles or databases",
+    "risk": "Medium",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "account": "analyst_arun",
+        "can_create_roles": true,
+        "can_create_databases": false
+      }
+    ],
+    "recommendation": "Restrict CREATEROLE and CREATEDB to administrators; grant through a controlled request process."
+  },
+  {
+    "id": "LA-09",
+    "domain": "Logical access",
+    "title": "Privileges granted to PUBLIC (every login)",
+    "risk": "Medium",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "object": "finance.vendor_payments",
+        "privilege": "SELECT"
+      },
+      {
+        "object": "schema public",
+        "privilege": "CREATE"
+      }
+    ],
+    "recommendation": "Revoke privileges from PUBLIC; grant to specific roles instead."
+  },
+  {
+    "id": "CM-01",
+    "domain": "Change management",
+    "title": "Sensitive tables without an audit trail of changes",
+    "risk": "Medium",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "sensitive_table": "finance.payroll"
+      }
+    ],
+    "recommendation": "Log every insert, update and delete on sensitive tables (who, when, what) and review the log."
+  },
+  {
+    "id": "DI-01",
+    "domain": "Data integrity",
+    "title": "Tables without a primary key",
+    "risk": "Low",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "table": "finance.gl_staging"
+      }
+    ],
+    "recommendation": "Add primary keys so every record is uniquely identifiable and duplicates are prevented."
+  },
+  {
+    "id": "OPS-01",
+    "domain": "IT operations",
+    "title": "No successful backup in the last 24 hours",
+    "risk": "High",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "last_successful_backup": "2026-11-26T18:42:24.243868+00:00"
+      }
+    ],
+    "recommendation": "Fix the failing backup job, alert on failure, and test restores regularly."
+  },
+  {
+    "id": "OPS-02",
+    "domain": "IT operations",
+    "title": "Failed backup runs in the last 7 days",
+    "risk": "Medium",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "run_id": 2,
+        "finished_at": "2026-11-27T18:42:24.243868+00:00",
+        "status": "FAILED"
+      },
+      {
+        "run_id": 3,
+        "finished_at": "2026-11-28T18:42:24.243868+00:00",
+        "status": "FAILED"
+      }
+    ],
+    "recommendation": "Investigate each failure, record the root cause, and confirm a later backup succeeded."
+  },
+  {
+    "id": "LM-01",
+    "domain": "Logging and monitoring",
+    "title": "Connection logging is switched off",
+    "risk": "Low",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "setting": "log_connections",
+        "value": "off"
+      },
+      {
+        "setting": "log_disconnections",
+        "value": "off"
+      }
+    ],
+    "recommendation": "Turn on log_connections and log_disconnections so logins can be traced."
+  },
+  {
+    "id": "LM-02",
+    "domain": "Logging and monitoring",
+    "title": "Schema changes are not logged",
+    "risk": "Medium",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "setting": "log_statement",
+        "value": "none"
+      }
+    ],
+    "recommendation": "Set log_statement to 'ddl' (or 'mod') so structure changes leave a trace."
+  }
+]

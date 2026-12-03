@@ -1,0 +1,11 @@
+{
+  "database": "acme_finance",
+  "approved_superusers": ["postgres", "dba_ravi"],
+  "service_accounts": ["app_service"],
+  "sensitive_tables": ["finance.payroll", "finance.vendor_payments"],
+  "departments_allowed_to_change_sensitive_data": ["Finance"],
+  "hr_table": "hr.employees",
+  "backup_log_table": "ops.backup_log",
+  "max_hours_since_backup": 24,
+  "generic_name_pattern": "(team|shared|common|generic|guest|test|admin|user[0-9]*$)"
+}

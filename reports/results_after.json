@@ -1,0 +1,141 @@
+[
+  {
+    "id": "LA-01",
+    "domain": "Logical access",
+    "title": "Superuser accounts outside the approved list",
+    "risk": "High",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Remove SUPERUSER from unapproved accounts; keep superuser access to named, approved DBAs only."
+  },
+  {
+    "id": "LA-02",
+    "domain": "Logical access",
+    "title": "Login accounts that leave the organisation but stay active (leavers)",
+    "risk": "High",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Disable database access on the employee's last working day; link the HR exit process to access removal."
+  },
+  {
+    "id": "LA-03",
+    "domain": "Logical access",
+    "title": "Login accounts with no password",
+    "risk": "High",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Set strong passwords (or certificate / SSO authentication) for every login account."
+  },
+  {
+    "id": "LA-04",
+    "domain": "Logical access",
+    "title": "Users without a business need can change sensitive data",
+    "risk": "High",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Apply least privilege: only named users in the owning department get write access; review access quarterly."
+  },
+  {
+    "id": "LA-05",
+    "domain": "Logical access",
+    "title": "Shared or generic login accounts",
+    "risk": "Medium",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Replace shared accounts with named personal accounts so every action is traceable to one person."
+  },
+  {
+    "id": "LA-06",
+    "domain": "Logical access",
+    "title": "Login accounts not linked to any employee (orphans)",
+    "risk": "Medium",
+    "status": "FAIL",
+    "evidence": [
+      {
+        "account": "report_reader"
+      }
+    ],
+    "recommendation": "Map every account to an owner in HR records, or disable it."
+  },
+  {
+    "id": "LA-07",
+    "domain": "Logical access",
+    "title": "Login accounts with no password expiry",
+    "risk": "Medium",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Set VALID UNTIL on accounts and enforce periodic password rotation."
+  },
+  {
+    "id": "LA-08",
+    "domain": "Logical access",
+    "title": "Non-admin accounts that can create roles or databases",
+    "risk": "Medium",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Restrict CREATEROLE and CREATEDB to administrators; grant through a controlled request process."
+  },
+  {
+    "id": "LA-09",
+    "domain": "Logical access",
+    "title": "Privileges granted to PUBLIC (every login)",
+    "risk": "Medium",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Revoke privileges from PUBLIC; grant to specific roles instead."
+  },
+  {
+    "id": "CM-01",
+    "domain": "Change management",
+    "title": "Sensitive tables without an audit trail of changes",
+    "risk": "Medium",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Log every insert, update and delete on sensitive tables (who, when, what) and review the log."
+  },
+  {
+    "id": "DI-01",
+    "domain": "Data integrity",
+    "title": "Tables without a primary key",
+    "risk": "Low",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Add primary keys so every record is uniquely identifiable and duplicates are prevented."
+  },
+  {
+    "id": "OPS-01",
+    "domain": "IT operations",
+    "title": "No successful backup in the last 24 hours",
+    "risk": "High",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Fix the failing backup job, alert on failure, and test restores regularly."
+  },
+  {
+    "id": "OPS-02",
+    "domain": "IT operations",
+    "title": "Failed backup runs in the last 7 days",
+    "risk": "Medium",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Investigate each failure, record the root cause, and confirm a later backup succeeded."
+  },
+  {
+    "id": "LM-01",
+    "domain": "Logging and monitoring",
+    "title": "Connection logging is switched off",
+    "risk": "Low",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Turn on log_connections and log_disconnections so logins can be traced."
+  },
+  {
+    "id": "LM-02",
+    "domain": "Logging and monitoring",
+    "title": "Schema changes are not logged",
+    "risk": "Medium",
+    "status": "PASS",
+    "evidence": [],
+    "recommendation": "Set log_statement to 'ddl' (or 'mod') so structure changes leave a trace."
+  }
+]
